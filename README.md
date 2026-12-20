@@ -1,91 +1,256 @@
-# JobTrack – Job Application Tracker
+# JobTrack – Job Application Management System
 
-A MERN-stack application for managing job applications in one place.
+A full-stack MERN application that helps users manage and track their job applications in one place.
 
-## Features
-- Create, view, update and delete job applications.
-- Dashboard summary with total applications and status counts.
-- Search by company or job role.
-- Filter by application status.
-- Form validation and API error handling.
-- MongoDB persistence through Mongoose.
+## 1. Project Overview
 
-## Technologies
-React, Vite, JavaScript, CSS, Axios, Node.js, Express.js, MongoDB, Mongoose.
+JobTrack is a job application management system developed using the MERN stack. It helps job seekers organize their applications, monitor application progress, and manage important job-related information.
 
-## Architecture
-The React client communicates with the Express REST API using Axios. The API validates requests and uses Mongoose models to read and write application records in MongoDB.
+The application provides a simple dashboard where users can add, view, update, delete, search, and filter their job applications.
+
+## 2. Features
+
+- **Dashboard:** View job application records and status summaries.
+- **Add Applications:** Save company name, job role, location, package, application date, status, and notes.
+- **Update Applications:** Edit existing application details.
+- **Delete Applications:** Remove application records.
+- **Search:** Search applications by company name or job role.
+- **Status Filter:** Filter applications by Applied, Interview, Selected, or Rejected.
+- **Database Storage:** Store application information in MongoDB.
+- **Input Validation:** Validate required fields and application details.
+- **Error Handling:** Handle API errors and invalid requests.
+
+## 3. Technologies Used
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Axios
+- Vite
+
+### Backend
+- Node.js
+- Express.js
+- Mongoose
+- REST APIs
+
+### Database
+- MongoDB Atlas
+
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- Code0 VS Code Extension
+
+## 4. Application Architecture
+
+The application follows a client-server architecture.
 
 ```text
-jobtrack-mern/
-  client/       React + Vite frontend
-  server/       Express REST API + Mongoose
+             React Frontend
+                   |
+                   |
+              Axios API
+                   |
+                   |
+            Express Server
+                   |
+                   |
+             REST API Routes
+                   |
+                   |
+            Mongoose Models
+                   |
+                   |
+               MongoDB
 ```
 
-## Prerequisites
-- Node.js 18 or newer
+### Architecture Explanation
+
+1. React provides the user interface.
+2. Axios sends HTTP requests from the frontend.
+3. Express handles API requests.
+4. Mongoose manages database operations.
+5. MongoDB stores job application information.
+6. API responses are returned to the frontend and displayed to the user.
+
+## 5. Project Structure
+
+```text
+JobTrack-MERN/
+│
+├── client/
+│   ├── src/
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   └── ...
+│   ├── package.json
+│   └── ...
+│
+├── server/
+│   ├── src/
+│   │   ├── models/
+│   │   │   └── Application.js
+│   │   ├── routes/
+│   │   │   └── applicationRoutes.js
+│   │   └── server.js
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
+```
+
+## 6. Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
 - npm
-- MongoDB running locally, or a MongoDB Atlas connection string
+- MongoDB Atlas account
+- Git
 
-## Setup
+### Step 1: Clone the repository
 
-### 1. Configure the backend
+```bash
+git clone https://github.com/puneeth-areddypalle/JobTrack-MERN.git
+cd JobTrack-MERN
+```
+
+### Step 2: Install backend dependencies
+
 ```bash
 cd server
 npm install
 ```
-Copy `.env.example` to `.env` and set `MONGODB_URI`. The default local value is:
-`mongodb://127.0.0.1:27017/jobtrack`
 
-### 2. Start the backend
+Create a `.env` file inside the server folder:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the MongoDB URI with your own MongoDB Atlas connection string.
+
+### Step 3: Start the backend
+
 ```bash
 npm run dev
 ```
-The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health`.
 
-### 3. Configure and start the frontend
-Open a second terminal:
+The backend should run on:
+
+```text
+http://localhost:5000
+```
+
+### Step 4: Install frontend dependencies
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
+```
+
+### Step 5: Start the frontend
+
+```bash
 npm run dev
 ```
-Open the URL printed by Vite, usually `http://localhost:5173`.
 
-## API endpoints
+Open the local Vite URL shown in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## 7. API Endpoints
+
+Base URL: `http://localhost:5000/api/applications`
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/applications` | List applications; supports `search` and `status` query parameters |
-| GET | `/api/applications/:id` | Get one application |
-| POST | `/api/applications` | Create an application |
-| PUT | `/api/applications/:id` | Update an application |
-| DELETE | `/api/applications/:id` | Delete an application |
-| GET | `/api/health` | API health check |
+| GET | `/applications` | Get all applications |
+| GET | `/applications/:id` | Get an application by ID |
+| POST | `/applications` | Create an application |
+| PUT | `/applications/:id` | Update an application |
+| DELETE | `/applications/:id` | Delete an application |
 
-## Test checklist
-1. Create an application with valid company and role values.
-2. Try submitting without a company or role; the frontend should block it.
-3. Refresh the page and verify that the record remains.
-4. Edit the role or status and save.
-5. Search by company name and filter by status.
-6. Delete a record and verify that it disappears.
-7. Stop MongoDB and verify that the UI reports an API/database error rather than silently failing.
+### Supported Application Statuses
 
-## Known limitations
-- This assignment version is a single-user local application; authentication and user-specific access control are not included.
-- It expects MongoDB to be available.
-- Dates are stored as JavaScript dates and displayed in the browser's local timezone.
+- Applied
+- Interview
+- Selected
+- Rejected
 
-## Code0 AI development experience
-Use the Code0 VS Code extension during your actual development. Keep this section truthful: record the prompts/tasks you really ran, inspect the suggested changes, and verify the results yourself. Example activity log (replace the examples with your real usage):
+## 8. Testing and Validation
 
-1. **Understanding the project structure:** Asked Code0 to explain the client/server flow and the application model. Independently checked the imports, routes and model relationships. Outcome: understood the request path from React to MongoDB.
-2. **React component development:** Asked Code0 to help structure the application form and application list. Independently tested required fields, edit mode and responsive layout. Outcome: reusable form and list components.
-3. **REST API implementation:** Asked Code0 to review CRUD route handlers and Mongoose validation. Independently sent requests and checked HTTP status codes and persisted records. Outcome: working create, read, update and delete APIs.
-4. **Debugging and refactoring:** Asked Code0 to help investigate an API or UI issue encountered during development. Independently reproduced the issue, reviewed the proposed fix and retested the affected workflow. Outcome: document the real bug and fix here.
-5. **Testing/documentation:** Asked Code0 to suggest edge cases or improve setup documentation. Independently followed the setup from a clean terminal and completed the test checklist. Outcome: clearer setup instructions and verified workflows.
+The following application workflows were tested during development:
 
-Do not claim a Code0 activity unless you actually performed it. Add screenshots to `docs/screenshots/` and link them here after capturing your running application.
+- Opening the dashboard.
+- Adding a new job application.
+- Updating an existing application.
+- Deleting an application.
+- Searching by company name and job role.
+- Filtering applications by status.
+- Refreshing the page and checking saved records.
+- Checking backend API responses and database operations.
 
-## GitHub submission
-Create a public repository named `jobtrack-mern`, then push this project. Add actual screenshots and your real Code0 activity notes before submitting.
+## 9. AI Development Experience – Code0
+
+The Code0 VS Code Extension was installed and used during the development process to explore the project workspace and available development assistance.
+
+The following activities describe the actual scope of Code0 usage:
+
+### Activity 1: Project Workspace Discovery
+- Used Code0 to locate the local JobTrack repository.
+- Checked whether the extension could identify the project structure.
+- Independently verified the project folders in VS Code.
+
+### Activity 2: Development Assistance Exploration
+- Explored the Code0 agent skills and available development capabilities.
+- Identified assistance relevant to software development and repository workflows.
+- Independently selected and reviewed the project's implementation.
+
+### Activity 3: Repository Integration Exploration
+- Used Code0's available GitHub integration/search capabilities.
+- Checked repository discovery and integration options.
+- Independently verified the actual local Git repository and GitHub remote.
+
+### Activity 4: Independent Application Verification
+- Ran the frontend and backend locally.
+- Verified application workflows, API operations, and database connectivity.
+- Fixed development environment and dependency issues independently.
+
+**Important:** Code0 was not able to inspect the contents of the local source files during this development session. The implementation and functional verification were therefore completed and checked independently. No Code0-generated code review or code changes are claimed.
+
+## 10. Known Limitations
+
+- The application currently focuses on managing job application records.
+- User authentication and multi-user account management are not implemented.
+- The application is configured for local development and requires deployment configuration before public hosting.
+
+## 11. Future Improvements
+
+- User authentication and authorization.
+- Resume upload and management.
+- Job application reminders.
+- Application analytics and progress reports.
+- Cloud deployment.
+
+## 12. GitHub Repository
+
+**Repository:** https://github.com/puneeth-areddypalle/JobTrack-MERN
+
+## 13. Conclusion
+
+JobTrack demonstrates the development of a full-stack web application using MongoDB, Express.js, React.js, and Node.js. It provides practical CRUD functionality, REST API integration, database management, validation, and a user-friendly interface.
+
+The project helped strengthen my understanding of full-stack development, debugging, API integration, and software development practices.
